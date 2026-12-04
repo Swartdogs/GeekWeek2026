@@ -4,8 +4,9 @@ import com.ctre.phoenix6.hardware.TalonFX;
 
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj.DutyCycleEncoder;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class Arm
+public class Arm extends SubsystemBase
 {
     public enum ArmPosition
     {
@@ -38,6 +39,12 @@ public class Arm
         _desiredPosition = position;
     }
 
+    public boolean armAtPosition()
+    {
+        return Math.abs(_encoder.get() - _desiredPosition.angle) < 5;
+    }
+
+    @Override
     public void periodic()
     {
         double currentAngle = _encoder.get();

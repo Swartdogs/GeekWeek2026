@@ -5,6 +5,7 @@ package frc.robot;
 
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.subsystems.Arm;
 import frc.robot.subsystems.Arm.ArmPosition;
 
@@ -18,6 +19,7 @@ public class Robot extends TimedRobot
 {
     private XboxController _controller;
     private Arm            _arm;
+    private Autos          _autos;
 
     /**
      * This function is run when the robot is first started up and should be used
@@ -27,17 +29,19 @@ public class Robot extends TimedRobot
     {
         _controller = new XboxController(0);
         _arm        = new Arm();
+        _autos      = new Autos(_arm);
     }
 
     @Override
     public void robotPeriodic()
     {
-        _arm.periodic();
+        CommandScheduler.getInstance().run();
     }
 
     @Override
     public void autonomousInit()
     {
+        CommandScheduler.getInstance().schedule(_autos.wave());
     }
 
     @Override
