@@ -6,6 +6,7 @@ package frc.robot;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.XboxController;
 import frc.robot.subsystems.Arm;
+import frc.robot.subsystems.Arm.ArmPosition;
 
 /**
  * The methods in this class are called automatically corresponding to each
@@ -31,6 +32,7 @@ public class Robot extends TimedRobot
     @Override
     public void robotPeriodic()
     {
+        _arm.periodic();
     }
 
     @Override
@@ -51,13 +53,23 @@ public class Robot extends TimedRobot
     @Override
     public void teleopPeriodic()
     {
-        _arm.setArmSpeed(_controller.getLeftY());
+        if (_controller.getAButtonPressed())
+        {
+            _arm.setArmPosition(ArmPosition.Down);
+        }
+        else if (_controller.getBButtonPressed())
+        {
+            _arm.setArmPosition(ArmPosition.Forward);
+        }
+        else if (_controller.getYButtonPressed())
+        {
+            _arm.setArmPosition(ArmPosition.Up);
+        }
     }
 
     @Override
     public void disabledInit()
     {
-        _arm.setArmSpeed(0);
     }
 
     @Override
