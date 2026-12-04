@@ -4,6 +4,8 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj.XboxController;
+import frc.robot.subsystems.Arm;
 
 /**
  * The methods in this class are called automatically corresponding to each
@@ -13,12 +15,17 @@ import edu.wpi.first.wpilibj.TimedRobot;
  */
 public class Robot extends TimedRobot
 {
+    private XboxController _controller;
+    private Arm            _arm;
+
     /**
      * This function is run when the robot is first started up and should be used
      * for any initialization code.
      */
     public Robot()
     {
+        _controller = new XboxController(0);
+        _arm        = new Arm();
     }
 
     @Override
@@ -44,11 +51,13 @@ public class Robot extends TimedRobot
     @Override
     public void teleopPeriodic()
     {
+        _arm.setArmSpeed(_controller.getLeftY());
     }
 
     @Override
     public void disabledInit()
     {
+        _arm.setArmSpeed(0);
     }
 
     @Override
